@@ -21,14 +21,12 @@ def asynchronize(task: Task, tp: ThreadPoolExecutor, pp: ProcessPoolExecutor) ->
         # This saves from having to use a thread/process just to get the generator object
         @functools.wraps(task.func)
         async def wrapper(*args, **kwargs):
-            return task.func(*args, **kwargs)
+            pass
     else:
         executor = pp if task.multiprocess else tp
         @functools.wraps(task.func)
         async def wrapper(*args, **kwargs):
-            loop = asyncio.get_running_loop()
-            f = functools.partial(task.func, *args, **kwargs)
-            return await loop.run_in_executor(executor=executor, func=f)
+            pass
     return Task(
         func=wrapper,
         branch=task.branch,

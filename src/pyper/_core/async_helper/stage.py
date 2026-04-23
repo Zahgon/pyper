@@ -29,13 +29,10 @@ class AsyncProducer:
         self._enqueue = AsyncEnqueueFactory(self.q_out, self.task)
     
     async def _worker(self, *args, **kwargs):
-        await self._enqueue(*args, **kwargs)
-
-        for _ in range(self._n_consumers):
-            await self.q_out.put(StopSentinel)
+        pass
 
     def start(self, tg: TaskGroup, /, *args, **kwargs):
-        tg.create_task(self._worker(*args, **kwargs))
+        pass
 
 
 class AsyncProducerConsumer:
@@ -49,14 +46,7 @@ class AsyncProducerConsumer:
         self._workers_done = 0
     
     async def _worker(self):
-        async for output in self._dequeue():
-            await self._enqueue(output)
-
-        self._workers_done += 1
-        if self._workers_done == self._n_workers:
-            for _ in range(self._n_consumers):
-                await self.q_out.put(StopSentinel)
+        pass
 
     def start(self, tg: TaskGroup, /):
-        for _ in range(self._n_workers):
-            tg.create_task(self._worker())
+        pass

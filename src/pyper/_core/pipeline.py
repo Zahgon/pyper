@@ -63,9 +63,7 @@ class Pipeline(t.Generic[_P, _R]):
     
     def pipe(self, other: Pipeline):
         """Connect two pipelines, returning a new Pipeline."""
-        if not isinstance(other, Pipeline):
-            raise TypeError(f"{other} of type {type(other)} cannot be piped into a Pipeline")
-        return Pipeline(self.tasks + other.tasks)
+        pass
 
     @t.overload
     def __or__(self: AsyncPipeline[_P, _R], other: AsyncPipeline[_P_Other, _R_Other]) -> AsyncPipeline[_P, _R_Other]: ...
@@ -85,11 +83,7 @@ class Pipeline(t.Generic[_P, _R]):
     
     def consume(self, other: t.Callable[..., _R_Other]) -> t.Callable[_P, _R_Other]:
         """Connect the pipeline to a consumer function (a callable that takes the pipeline output as input)."""
-        if callable(other):
-            def consumer(*args: _P.args, **kwargs: _P.kwargs) -> _R_Other:
-                return other(self(*args, **kwargs))
-            return consumer
-        raise TypeError(f"{other} must be a callable that takes a generator")
+        pass
 
     def __gt__(self, other: t.Callable[..., _R_Other]) -> t.Callable[_P, _R_Other]:
         """Connect the pipeline to a consumer function (a callable that takes the pipeline output as input)."""
@@ -107,9 +101,4 @@ class AsyncPipeline(Pipeline[_P, _R]):
     
     def consume(self, other: t.Callable[..., _R_Other]) -> t.Callable[_P, _R_Other]:
         """Connect the pipeline to a consumer function (a callable that takes the pipeline output as input)."""
-        if callable(other) and \
-            (inspect.iscoroutinefunction(other) or inspect.iscoroutinefunction(other.__call__)):
-            async def consumer(*args: _P.args, **kwargs: _P.kwargs) -> _R_Other:
-                return await other(self(*args, **kwargs))
-            return consumer
-        raise TypeError(f"{other} must be an async callable that takes an async generator")
+        pass

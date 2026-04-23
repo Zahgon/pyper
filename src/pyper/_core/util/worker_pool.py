@@ -28,9 +28,7 @@ class WorkerPool:
             future.result()
 
     def submit(self, func, /, *args, **kwargs):
-        future = self._executor.submit(func, *args, **kwargs)
-        self._futures.append(future)
-        return future
+        pass
 
 
 class ThreadPool(WorkerPool):

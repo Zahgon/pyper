@@ -24,18 +24,7 @@ class AsyncPipelineOutput:
 
     def _get_q_out(self, tg: TaskGroup, tp: ThreadPoolExecutor, pp: ProcessPoolExecutor, *args, **kwargs) -> asyncio.Queue:
         """Feed forward each stage to the next, returning the output queue of the final stage."""
-        q_out = None
-        for task, next_task in zip(self.pipeline.tasks, self.pipeline.tasks[1:] + [None]):
-            task = asynchronize(task, tp=tp, pp=pp)
-            if q_out is None:
-                stage = AsyncProducer(task=task, next_task=next_task)
-                stage.start(tg, *args, **kwargs)
-            else:
-                stage = AsyncProducerConsumer(q_in=q_out, task=task, next_task=next_task)
-                stage.start(tg)
-            q_out = stage.q_out
-
-        return q_out
+        pass
     
     async def __call__(self, *args, **kwargs):
         """Iterate through the pipeline, taking the inputs to the first task, and yielding each output from the last task.

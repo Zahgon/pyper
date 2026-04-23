@@ -37,17 +37,10 @@ class Producer:
         self._enqueue = EnqueueFactory(self.q_out, task)
 
     def _worker(self, *args, **kwargs):
-        try:
-            self._enqueue(*args, **kwargs)
-        except Exception:
-            self._shutdown_event.set()
-            raise
-        finally:
-            for _ in range(self._n_consumers):
-                self.q_out.put(StopSentinel)
+        pass
 
     def start(self, pool: WorkerPool, /, *args, **kwargs):
-        pool.submit(self._worker, *args, **kwargs)
+        pass
 
 
 class ProducerConsumer:
@@ -73,20 +66,7 @@ class ProducerConsumer:
         self._workers_done_lock = manager.Lock() if task.multiprocess else threading.Lock()
 
     def _worker(self):
-        try:
-            for output in self._dequeue():
-                if not self._shutdown_event.is_set():
-                    self._enqueue(output)
-        except Exception:
-            self._shutdown_event.set()
-            raise
-        finally:
-            with self._workers_done_lock:
-                self._workers_done.value += 1
-                if self._workers_done.value == self._n_workers:
-                    for _ in range(self._n_consumers):
-                        self.q_out.put(StopSentinel)
+        pass
 
     def start(self, pool: WorkerPool, /):
-        for _ in range(self._n_workers):
-            pool.submit(self._worker)
+        pass

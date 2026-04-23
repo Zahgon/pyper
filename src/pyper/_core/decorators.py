@@ -174,9 +174,7 @@ class task:
             p(x=1)
             ```
         """
-        if not args and not kwargs:
-            return None
-        return args, kwargs
+        pass
 
 
 class _branched_partial_task:

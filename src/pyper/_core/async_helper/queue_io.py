@@ -22,8 +22,7 @@ class _AsyncDequeue:
         self.q_in = q_in
 
     async def _input_stream(self):
-        while (data := await self.q_in.get()) is not StopSentinel:
-            yield data
+        pass
     
     def __call__(self):
         raise NotImplementedError

@@ -22,8 +22,7 @@ class _Dequeue:
         self.q_in = q_in
 
     def _input_stream(self):
-        while (data := self.q_in.get()) is not StopSentinel:
-            yield data
+        pass
     
     def __call__(self):
         raise NotImplementedError

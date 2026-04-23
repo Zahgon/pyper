@@ -18,18 +18,7 @@ class PipelineOutput:
 
     def _get_q_out(self, tp: ThreadPool, pp: ProcessPool, *args, **kwargs) -> Union[mp.Queue, queue.Queue]:
         """Feed forward each stage to the next, returning the output queue of the final stage."""
-        q_out = None
-        for task, next_task in zip(self.pipeline.tasks, self.pipeline.tasks[1:] + [None]):
-            pool = pp if task.multiprocess else tp
-            if q_out is None:
-                stage = Producer(task=task, next_task=next_task, manager=pp.manager, shutdown_event=pool.shutdown_event)
-                stage.start(pool, *args, **kwargs)
-            else:
-                stage = ProducerConsumer(q_in=q_out, task=task, next_task=next_task, manager=pp.manager, shutdown_event=pool.shutdown_event)
-                stage.start(pool)
-            q_out = stage.q_out
-
-        return q_out
+        pass
     
     def __call__(self, *args, **kwargs):
         """Iterate through the pipeline, taking the inputs to the first task, and yielding each output from the last task."""
